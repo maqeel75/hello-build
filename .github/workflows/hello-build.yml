@@ -8,6 +8,15 @@ on:
         description: 'Version to build'
         required: false
         default: '1.0.0'
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
 
 jobs:
   build:
@@ -16,4 +25,5 @@ jobs:
       - name: Run build
         run: |
           echo "Building version ${{ inputs.version }}"
+          echo "Target environment: ${{ inputs.environment }}"
           echo "Build complete!"

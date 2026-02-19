@@ -1,0 +1,35 @@
+
+name: Hello Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to deploy (e.g. v1.2.3)'
+        required: true
+        default: 'v1.0.0'
+      region:
+        description: 'Deployment region'
+        required: true
+        default: 'us-east-1'
+        type: choice
+        options:
+          - us-east-1
+          - us-west-2
+          - eu-west-1
+      dry_run:
+        description: 'Perform a dry run without applying changes'
+        required: false
+        default: 'false'
+        type: boolean
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run deploy
+        run: |
+          echo "Deploying release: ${{ inputs.release_tag }}"
+          echo "Target region: ${{ inputs.region }}"
+          echo "Dry run: ${{ inputs.dry_run }}"
+          echo "Deploy complete!"
