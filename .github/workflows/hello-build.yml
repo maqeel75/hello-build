@@ -1,0 +1,19 @@
+
+name: Hello Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to build'
+        required: false
+        default: '1.0.0'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run build
+        run: |
+          echo "Building version ${{ inputs.version }}"
+          echo "Build complete!"
